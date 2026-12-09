@@ -27,7 +27,8 @@ export type FineRuleType =
     | 'STANDARD_30' // 5% (<=30d), 10% (31-75d), 20% (same FY), +30% per elapsed FY
     | 'KOSHI_FLAT'  // 10% (same FY), 20% per unpaid FY
     | 'KARNALI_FLAT'// 20% (same FY), 30% per unpaid FY
-    | 'STEPPED_20'; // 5%/10%/20% first FY, then 40%, 60%, 80%, 100%+ per FY
+    | 'STEPPED_20' // 5%/10%/20% first FY, then 40%, 60%, 80%, 100%+ per FY (Gandaki)
+    | 'LUMBINI_STEPPED';// 20% first FY, then 40%, 60%, 80%, 100%, 120% per FY (Lumbini)
 
 export interface ProvinceConfig {
     id: ProvinceId;
@@ -58,7 +59,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         nepaliName: 'बागमती प्रदेश',
         lawReference: 'Bagmati Finance Act 2083 & Vehicle Act 2075',
         renewalFee: { bike: 300, car: 500 },
-        deadlineRule: '90_DAYS',
+        deadlineRule: '90_DAYS_OR_ASHAR_END',
         fineRule: 'STANDARD_32',
         slabs: {
             bike: [
@@ -227,7 +228,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         lawReference: 'Lumbini Finance Act 2083 & Road Transport Act 2076',
         renewalFee: { bike: 300, car: 400 },
         deadlineRule: '90_DAYS_OR_ASHAR_END',
-        fineRule: 'STEPPED_20',
+        fineRule: 'LUMBINI_STEPPED',
         evRebatePercent: 20, // Private EVs pay 80% of base tax
         amnestyNote: '50% waiver on late tax fines for payments made by Chaitra end 2083.',
         slabs: {
@@ -269,7 +270,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         nepaliName: 'कर्णाली प्रदेश',
         lawReference: 'Karnali Finance Act 2083',
         renewalFee: { bike: 200, car: 500 },
-        deadlineRule: '90_DAYS_OR_CHAITRA_END',
+        deadlineRule: '90_DAYS_OR_ASHAR_END',
         fineRule: 'KARNALI_FLAT',
         slabs: {
             bike: [

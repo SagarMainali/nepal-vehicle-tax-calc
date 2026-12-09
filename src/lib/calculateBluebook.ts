@@ -133,6 +133,7 @@ function getFinePercentage(
                 if (daysPastDeadline <= 75) return 10;
                 return 20;
             }
+            // Flat 32% per completed prior fiscal year (matches TMIS & eSewa)
             return 32;
 
         case 'STANDARD_30':
@@ -141,6 +142,7 @@ function getFinePercentage(
                 if (daysPastDeadline <= 75) return 10;
                 return 20;
             }
+            // Flat 30% per completed prior fiscal year
             return 30;
 
         case 'KOSHI_FLAT':
@@ -150,13 +152,18 @@ function getFinePercentage(
             return elapsedFiscalYearsAfterDue === 0 ? 20 : 30;
 
         case 'STEPPED_20':
+            // Gandaki: 5%/10%/20% in same FY, then 40%, 60%, 80%, 100% cap
             if (elapsedFiscalYearsAfterDue === 0) {
                 if (daysPastDeadline <= 30) return 5;
                 if (daysPastDeadline <= 75) return 10;
                 return 20;
             }
-            // 40% for 1st crossed FY, 60% for 2nd, 80% for 3rd, 100% cap
             return Math.min(20 + elapsedFiscalYearsAfterDue * 20, 100);
+
+        case 'LUMBINI_STEPPED':
+            // Lumbini: 20% immediately in same FY, then 40%, 60%, 80%, 100%, 120% cap
+            if (elapsedFiscalYearsAfterDue === 0) return 20;
+            return Math.min(20 + elapsedFiscalYearsAfterDue * 20, 120);
     }
 }
 
@@ -214,11 +221,22 @@ export function calculateBluebookExpense(input: CalculationInput): CalculationRe
         const daysPastThisFyDeadline = Math.max(0, diffDays(paymentAd, fyDeadline));
         const elapsedFysAfterThis = Math.max(0, currentFyStart - fy);
 
-        const fineRatePercent = getFinePercentage(
+        let fineRatePercent = getFinePercentage(
             config.fineRule,
             daysPastThisFyDeadline,
             elapsedFysAfterThis
         );
+
+        // TMIS/eSewa Rollover Rule: Vehicles entering the active fiscal year already in arrears
+        // forfeit the 90-day grace period and incur the maximum same-FY fine tier immediately.
+        if (fy === currentFyStart && !isDueYear && isOverdue) {
+            if (config.fineRule === 'KOSHI_FLAT') {
+                fineRatePercent = 10;
+            } else {
+                fineRatePercent = 20;
+            }
+        }
+
         const fineAmount = Math.round((baseAnnualTax * fineRatePercent) / 100);
 
         fiscalYearBreakdown.push({

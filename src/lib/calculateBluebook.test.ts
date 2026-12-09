@@ -74,7 +74,7 @@ describe('Nepal Bluebook Expense & Fine Calculator Engine', () => {
     expect(res10Percent.totalTaxFine).toBe(2500);
   });
 
-  it('4. Multi-year compounding arrears across 3 fiscal years (Bagmati 32% rule)', () => {
+  it('4. Multi-year arrears across 3 fiscal years (Bagmati TMIS: 32% + 32% + 20%)', () => {
     const res = calculateBluebookExpense({
       province: 'bagmati',
       category: 'bike',
@@ -84,13 +84,13 @@ describe('Nepal Bluebook Expense & Fine Calculator Engine', () => {
       includeInsurance: false,
     });
 
-    // Must pay FY 2081/82 (32% fine), FY 2082/83 (32% fine), and current FY 2083/84 (0% fine)
+    // FY 2081/82 (32%) + FY 2082/83 (32%) + active FY 2083/84 (20% grace forfeited)
     expect(res.fiscalYearBreakdown).toHaveLength(3);
     expect(res.fiscalYearBreakdown[0].fineRatePercent).toBe(32);
     expect(res.fiscalYearBreakdown[1].fineRatePercent).toBe(32);
-    expect(res.fiscalYearBreakdown[2].fineRatePercent).toBe(0);
+    expect(res.fiscalYearBreakdown[2].fineRatePercent).toBe(20);
     expect(res.totalBaseTax).toBe(6500 * 3);
-    expect(res.totalTaxFine).toBe(Math.round(6500 * 0.32) * 2);
+    expect(res.totalTaxFine).toBe(Math.round(6500 * 0.84)); // Rs. 5,460
   });
 
   it('5. Madhesh EV exception (taxed by NPR price) & Lumbini 20% EV rebate', () => {
@@ -127,6 +127,30 @@ describe('Nepal Bluebook Expense & Fine Calculator Engine', () => {
 
     expect(res.fiscalYearBreakdown[0].fineRatePercent).toBe(60); // 20 + (2 * 20)
     expect(res.fiscalYearBreakdown[1].fineRatePercent).toBe(40); // 20 + (1 * 20)
-    expect(res.fiscalYearBreakdown[2].fineRatePercent).toBe(0);
+    expect(res.fiscalYearBreakdown[2].fineRatePercent).toBe(20); // Active FY forfeits grace period due to arrears
+  });
+
+  it('7. Matches eSewa/TMIS exact multi-year penalty (164cc bike: 2081/09/17 & 2082/09/17)', () => {
+    // Case A: Expiry 2081/09/17 -> 32% + 32% + 20% = 84% of 6,500 = Rs. 5,460
+    const res2081 = calculateBluebookExpense({
+      province: 'bagmati',
+      category: 'bike',
+      engineSpec: 164,
+      expiryDateBs: '2081-09-17',
+      paymentDateAd: bsToAd('2083-08-18'),
+      includeInsurance: false,
+    });
+    expect(res2081.totalTaxFine).toBe(5460);
+
+    // Case B: Expiry 2082/09/17 -> 32% + 20% = 52% of 6,500 = Rs. 3,380
+    const res2082 = calculateBluebookExpense({
+      province: 'bagmati',
+      category: 'bike',
+      engineSpec: 164,
+      expiryDateBs: '2082-09-17',
+      paymentDateAd: bsToAd('2083-08-18'),
+      includeInsurance: false,
+    });
+    expect(res2082.totalTaxFine).toBe(3380);
   });
 });
