@@ -20,12 +20,7 @@ export function SiteFooter() {
                     ))}
                 </nav>
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                    Estimates are based on the Provincial Finance Acts 2083 (FY
-                    2083/84) and the Nepal Insurance Authority Motor Tariff
-                    (including VAT and stamp duty). Amounts charged at a
-                    Transport Management Office (Yatayat) can differ. This tool
-                    is unofficial and for planning only — it is not a government
-                    payment portal.
+                    Annual vehicle tax slabs and third-party insurance rates are compiled for FY 2083/84 (2026/27). Bagmati Province late penalties reflect current billing rules; penalties for other provinces are estimated from provincial transport acts. Confirm final payable totals at your local Yatayat office.
                 </p>
             </div>
         </footer>

@@ -41,9 +41,7 @@ export async function generateMetadata({
     };
 }
 
-export default async function CalculatorLandingPage({
-    params,
-}: PageParams) {
+async function CalculatorLandingContent({ params }: PageParams) {
     const { slug } = await params;
     const page = SEO_PAGE_BY_SLUG[slug];
     if (!page) notFound();
@@ -51,7 +49,7 @@ export default async function CalculatorLandingPage({
     const jsonLd = faqJsonLd(page.faqs);
 
     return (
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8">
+        <>
             <div className="space-y-2">
                 <h1 className="font-heading text-3xl font-semibold tracking-tight">
                     {page.h1}
@@ -59,14 +57,12 @@ export default async function CalculatorLandingPage({
                 <p className="text-muted-foreground">{page.intro}</p>
             </div>
             <AdSlot id="top-banner" />
-            <Suspense fallback={<p className="text-sm text-muted-foreground">Loading calculator…</p>}>
-                <BluebookCalculator
-                    key={page.slug}
-                    defaultProvince={page.defaultProvince}
-                    defaultCategory={page.defaultCategory}
-                    defaultEngineSpec={page.defaultEngineSpec}
-                />
-            </Suspense>
+            <BluebookCalculator
+                key={page.slug}
+                defaultProvince={page.defaultProvince}
+                defaultCategory={page.defaultCategory}
+                defaultEngineSpec={page.defaultEngineSpec}
+            />
             <ProvincialSlabTable provinceId={page.defaultProvince} />
             <section className="space-y-3">
                 <h2 className="font-heading text-xl font-semibold">FAQs</h2>
@@ -81,6 +77,22 @@ export default async function CalculatorLandingPage({
                     }),
                 }}
             />
+        </>
+    );
+}
+
+export default function CalculatorLandingPage({ params }: PageParams) {
+    return (
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8">
+            <Suspense
+                fallback={
+                    <p className="text-sm text-muted-foreground">
+                        Loading calculator…
+                    </p>
+                }
+            >
+                <CalculatorLandingContent params={params} />
+            </Suspense>
         </main>
     );
 }

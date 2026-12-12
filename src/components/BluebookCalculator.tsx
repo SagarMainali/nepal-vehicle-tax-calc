@@ -175,6 +175,17 @@ export function BluebookCalculator({
                                 ))}
                             </SelectContent>
                         </Select>
+                        <div className="pt-1">
+                            {config.penaltyVerified ? (
+                                <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
+                                    FY 2083/84 Rates & Fines Verified
+                                </Badge>
+                            ) : (
+                                <Badge variant="secondary">
+                                    FY 2083/84 Base Tax Verified · Fines Estimated
+                                </Badge>
+                            )}
+                        </div>
                     </div>
 
                     <div className="space-y-2">
@@ -367,6 +378,7 @@ export function BluebookCalculator({
                 <Results
                     result={result}
                     onRenew={() => openWhatsApp(result)}
+                    penaltyVerified={config.penaltyVerified}
                 />
             )}
         </div>
@@ -376,9 +388,11 @@ export function BluebookCalculator({
 function Results({
     result,
     onRenew,
+    penaltyVerified,
 }: {
     result: CalculationResult;
     onRenew: () => void;
+    penaltyVerified: boolean;
 }) {
     const { timeline } = result;
 
@@ -461,6 +475,20 @@ function Results({
                             cutoff, your penalty-free window was cut short by{" "}
                             {timeline.daysCutShort} days!
                         </CardTitle>
+                    </CardHeader>
+                </Card>
+            ) : null}
+
+            {!penaltyVerified && timeline.isOverdue ? (
+                <Card className="border-amber-500/40 bg-amber-50 dark:bg-amber-950/20">
+                    <CardHeader className="gap-2">
+                        <Badge variant="secondary">Estimated Penalty Notice</Badge>
+                        <CardDescription className="text-amber-900 dark:text-amber-200">
+                            Annual vehicle tax slabs and renewal fees for{" "}
+                            {result.provinceName} are verified from FY 2083/84 schedules.
+                            Late fine percentages are estimated from provincial transport
+                            acts—please confirm exact arrears at your local Yatayat office.
+                        </CardDescription>
                     </CardHeader>
                 </Card>
             ) : null}

@@ -4,27 +4,44 @@ import { BluebookCalculator } from "@/components/BluebookCalculator";
 import { SeoFaq } from "@/components/SeoFaq";
 import { faqJsonLd } from "@/lib/faqJsonLd";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site"
 
 const homeFaqs = [
     {
-        question: "How is Nepal bluebook tax calculated in FY 2083/84?",
-        answer: "Annual tax is set by each province’s Finance Act, using engine CC, EV motor power, or (in Madhesh) EV purchase price. This calculator adds late fines, renewal fees, optional age surcharge, and NIA third-party insurance.",
+        question: "How is Nepal bluebook renewal tax calculated?",
+        answer: "Base annual tax slabs and renewal fees are compiled for all 7 provinces using engine CC, EV motor power, or (in Madhesh) EV purchase price. Bagmati Province late penalties follow current billing rules, while penalties for other provinces are estimated from provincial transport acts alongside Nepal Insurance Authority third-party insurance.",
     },
     {
-        question: "What is the grace period trap?",
-        answer: "Some provinces end the penalty-free window at Ashar or Chaitra even if 90 days have not passed. A Jestha expiry can therefore become overdue at fiscal year-end. The timeline shows expiry, the legal deadline, and the raw 90-day mark.",
+        question: "What is the fiscal-year grace period trap?",
+        answer: "In provinces like Bagmati, Koshi, and Lumbini, the penalty-free window ends at Ashar end even if 90 days have not passed. A Jestha expiry can become overdue on Shrawan 1. The timeline highlights your expiry date, actual deadline, and raw 90-day mark.",
     },
     {
-        question: "Is this an official Yatayat payment site?",
-        answer: "No. It is an unofficial estimator based on Provincial Finance Acts 2083 and the Nepal Insurance Authority Motor Tariff. Pay only at an authorised transport office or licensed facilitator.",
+        question: "Is this an official Yatayat payment portal?",
+        answer: "No. This is an unofficial planning and estimation tool based on Provincial Finance Acts 2083 and the Nepal Insurance Authority Motor Tariff. Always confirm your final payable total at your local Yatayat office or authorised payment channel.",
     },
 ];
 
 export const metadata: Metadata = {
-    title: "Nepal Bluebook Renewal & Fine Calculator (FY 2083/84)",
+    title: "Nepal Bluebook Renewal & Vehicle Tax Calculator (FY 2083/84)",
     description:
         "Free Nepal bluebook calculator for all 7 provinces. See tax, fines, renewal fee, insurance, and the fiscal-year grace period trap.",
     alternates: { canonical: "/" },
+};
+
+const webAppJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Nepal Bluebook Renewal & Vehicle Tax Calculator",
+    url: SITE_URL,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "NPR",
+    },
+    description:
+        "Free Nepal bluebook renewal calculator for annual vehicle tax, late fines, and third-party insurance across all 7 provinces.",
 };
 
 export default function Home() {
@@ -34,12 +51,11 @@ export default function Home() {
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8">
             <div className="space-y-2">
                 <h1 className="font-heading text-3xl font-semibold tracking-tight">
-                    Nepal Bluebook Renewal & Fine Calculator
+                    Nepal Bluebook Renewal &amp; Vehicle Tax Calculator
                 </h1>
                 <p className="text-muted-foreground">
-                    FY 2083/84 tax, fines, and insurance for bikes, cars, and
-                    EVs — Bagmati, Koshi, Madhesh, Gandaki, Lumbini, Karnali,
-                    and Sudurpashchim.
+                    Vehicle tax calculator Nepal for all 7 provinces. Convert your BS expiry date,
+                    estimate late penalties, and include third-party insurance for bikes, cars, and EVs.
                 </p>
             </div>
             <AdSlot id="top-banner" />
@@ -53,6 +69,10 @@ export default function Home() {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
             />
         </main>
     );

@@ -16,10 +16,10 @@ export type SeoLandingPage = {
 export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     {
         slug: "bagmati-bike-tax-calculator",
-        title: "Bagmati Bike Tax Calculator FY 2083/84 | Bluebook Renewal",
+        title: "Bagmati Bike Bluebook Renewal & Tax Calculator (2083/84)",
         description:
             "Calculate Bagmati Province motorcycle bluebook tax, 90-day grace fines, renewal fee, and third-party insurance for FY 2083/84.",
-        h1: "Bagmati Bike Tax & Bluebook Renewal Calculator",
+        h1: "Bagmati Bike Bluebook Renewal & Tax Calculator",
         intro: "Estimate annual vehicle tax for petrol two-wheelers registered in Bagmati Province, including Kathmandu Valley. Figures follow the Bagmati Finance Act 2083 and the 90-day penalty-free window.",
         defaultProvince: "bagmati",
         defaultCategory: "bike",
@@ -41,10 +41,10 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     },
     {
         slug: "bagmati-car-tax-calculator",
-        title: "Bagmati Car Tax Calculator FY 2083/84 | Four-Wheeler Bluebook",
+        title: "Bagmati Car Bluebook Renewal & Tax Calculator (2083/84)",
         description:
             "Estimate Bagmati Province car and jeep annual tax, late fines, NPR 500 renewal fee, and NIA third-party insurance for FY 2083/84.",
-        h1: "Bagmati Car Tax & Bluebook Calculator",
+        h1: "Bagmati Car Bluebook Renewal & Tax Calculator",
         intro: "Use this calculator for petrol and diesel four-wheelers in Bagmati Province. Tax slabs are based on engine CC in the Bagmati Finance Act 2083.",
         defaultProvince: "bagmati",
         defaultCategory: "car",
@@ -56,7 +56,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
             },
             {
                 question: "Is there a 90-day grace period for cars in Bagmati?",
-                answer: "Yes. Bagmati uses a straight 90-day deadline from the bluebook expiry date, with no fiscal-year cutoff. Fines start only after that window.",
+                answer: "Yes. Bagmati allows up to 90 days from the bluebook expiry date, capped at Ashar end if the fiscal year closes earlier. Fines start only after that deadline.",
             },
             {
                 question: "Does the old-vehicle surcharge apply to cars?",
@@ -66,11 +66,11 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     },
     {
         slug: "ev-bluebook-renewal-nepal",
-        title: "EV Bluebook Renewal Nepal FY 2083/84 | Electric Vehicle Tax",
+        title: "EV Bluebook Renewal & Tax Calculator Nepal (2083/84)",
         description:
             "Calculate electric bike and car bluebook tax across Nepal’s provinces for FY 2083/84, including Watts, kW, and Madhesh purchase-price slabs.",
-        h1: "EV Bluebook Renewal Calculator for Nepal",
-        intro: "Electric two- and four-wheelers are taxed by motor Watts or kW in most provinces. Madhesh is the exception: FY 2083/84 EV tax is based on purchase price in NPR.",
+        h1: "EV Bluebook Renewal & Tax Calculator Nepal",
+        intro: "Electric two- and four-wheelers are taxed by motor Watts or kW in most provinces. Madhesh is the exception: FY 2083/84 EV tax is based on purchase price in NPR. EV tax method (Watts, kW, or Madhesh price) and provincial tax slabs are compiled for all 7 provinces. Late penalties are billing-verified only in Bagmati; elsewhere they are estimates.",
         defaultProvince: "bagmati",
         defaultCategory: "ev_bike",
         defaultEngineSpec: 1000,
@@ -91,11 +91,11 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     },
     {
         slug: "koshi-vehicle-tax-calculator",
-        title: "Koshi Vehicle Tax Calculator FY 2083/84 | Grace Period Trap",
+        title: "Koshi Vehicle Tax & Bluebook Renewal Calculator (2083/84)",
         description:
-            "Koshi Province bluebook tax and fines with the 90-day or Ashar-end deadline. See if your Jestha expiry is cut short by the fiscal year.",
-        h1: "Koshi Province Vehicle Tax Calculator",
-        intro: "Koshi cuts the penalty-free window at Ashar end if 90 days would spill into the next fiscal year. That “grace period trap” is why Jestha expiries can become overdue sooner than you expect.",
+            "Koshi Province bluebook tax calculator: verified annual tax and renewal fees, plus estimated late penalties using the 90-day or Ashar-end rule from the provincial transport act.",
+        h1: "Koshi Vehicle Tax & Bluebook Renewal Calculator",
+        intro: "Use this calculator for Koshi Province vehicle tax. Annual tax slabs and renewal fees are verified. Late penalties and the possible Ashar-end cutoff are estimated from provincial transport rules, not from live counter billing. Confirm the payable total at your Yatayat office.",
         defaultProvince: "koshi",
         defaultCategory: "bike",
         defaultEngineSpec: 125,
@@ -106,7 +106,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
             },
             {
                 question: "How do Koshi late fines work?",
-                answer: "Koshi uses a flat rule: 10% in the same fiscal year after the deadline, then 20% for each unpaid later fiscal year. There is also an amnesty note for dues older than 3 years if paid by Jestha end 2084.",
+                answer: "Penalty percentages shown here (about 10% in the same fiscal year, then 20% for later unpaid years) are estimates from the provincial act. Any amnesty for older dues is also unverified billing. Base tax and the NPR 200 two-wheeler renewal fee are the verified parts.",
             },
             {
                 question: "What is Koshi tax on a 125cc bike?",
@@ -116,11 +116,11 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     },
     {
         slug: "gandaki-pokhara-bluebook-calculator",
-        title: "Gandaki / Pokhara Bluebook Calculator FY 2083/84",
+        title: "Pokhara / Gandaki Bluebook Renewal Calculator (2083/84)",
         description:
-            "Gandaki Province (Pokhara) bluebook tax, stepped late fines, and the FY 2083/84 fine waiver if paid by Baisakh end 2084.",
-        h1: "Gandaki Province (Pokhara) Bluebook Calculator",
-        intro: "Gandaki uses a 90-day grace period and stepped fines (40%, 60%, 80%, capped at 100%) for missed fiscal years. Pokhara and the rest of Gandaki follow the same Finance Act 2083 slabs.",
+            "Pokhara / Gandaki bluebook calculator for verified annual tax and renewal fees. Late penalties and any fine waiver are estimated from the provincial transport act.",
+        h1: "Pokhara / Gandaki Bluebook Renewal Calculator",
+        intro: "Annual tax slabs for Gandaki (including Pokhara) are verified from the Finance Act 2083. The 90-day window, stepped late fines, and any waiver are estimates, not current billing extracts. Confirm at the Gandaki transport office.",
         defaultProvince: "gandaki",
         defaultCategory: "bike",
         defaultEngineSpec: 150,
@@ -131,7 +131,7 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
             },
             {
                 question: "What amnesty is available in Gandaki for FY 2083/84?",
-                answer: "Fines on fiscal years prior to 2083/84 are waived if you pay by Baisakh end 2084. Confirm at the Gandaki transport office when you renew.",
+                answer: "The act mentions a waiver for older fines if paid by Baisakh end 2084. Treat that as an estimate; Bagmati is the only province whose penalties here reflect current billing.",
             },
             {
                 question: "How do Gandaki late fines escalate?",
@@ -141,11 +141,11 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
     },
     {
         slug: "lumbini-vehicle-tax-calculator",
-        title: "Lumbini Vehicle Tax Calculator FY 2083/84 | 20% EV Rebate",
+        title: "Lumbini Vehicle Tax & Bluebook Renewal Calculator (2083/84)",
         description:
             "Lumbini Province bluebook tax with Ashar-end cutoff, stepped fines, 20% private EV rebate, and 50% late-fine waiver until Chaitra end 2083.",
-        h1: "Lumbini Province Vehicle Tax Calculator",
-        intro: "Lumbini combines the 90-day or Ashar-end deadline with stepped fines. Private electric vehicles receive a 20% rebate on base tax under the Lumbini Finance Act 2083.",
+        h1: "Lumbini Vehicle Tax & Bluebook Renewal Calculator",
+        intro: "Lumbini annual tax slabs, renewal fees, and the 20% private EV rebate on base tax are compiled from the Finance Act. The Ashar-end cutoff and any late-fine waiver are estimated from provincial transport rules.",
         defaultProvince: "lumbini",
         defaultCategory: "bike",
         defaultEngineSpec: 150,
@@ -160,17 +160,17 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
             },
             {
                 question: "Does Lumbini have a fiscal-year cutoff?",
-                answer: "Yes. Like Koshi, the penalty-free period is 90 days or Ashar end, whichever is earlier.",
+                answer: "Estimated as 90 days or Ashar end, whichever is earlier — confirm exact deadlines at your local Yatayat office.",
             },
         ],
     },
     {
         slug: "madhesh-ev-vehicle-tax-calculator",
-        title: "Madhesh EV Tax Calculator FY 2083/84 | Taxed by Purchase Price",
+        title: "Madhesh EV Bluebook Renewal & Tax Calculator (2083/84)",
         description:
             "Madhesh Province electric vehicle tax is based on NPR purchase price, not Watts or kW. Calculate e-bike and e-car bluebook dues for FY 2083/84.",
-        h1: "Madhesh Province EV Vehicle Tax Calculator",
-        intro: "Unlike other provinces, Madhesh FY 2083/84 taxes electric two- and four-wheelers by purchase price. Enter the vehicle’s NPR price; the calculator switches labels and quick-select amounts automatically.",
+        h1: "Madhesh EV Bluebook Renewal & Tax Calculator",
+        intro: "Unlike other provinces, Madhesh FY 2083/84 taxes electric two- and four-wheelers by purchase price. Enter the vehicle’s NPR price; the calculator switches labels and quick-select amounts automatically. Purchase-price tax slabs and renewal fees are verified. Late penalties, if shown, are estimates from the provincial transport act, confirm exact arrears at your local Yatayat office.",
         defaultProvince: "madhesh",
         defaultCategory: "ev_car",
         defaultEngineSpec: 2500000,
@@ -186,6 +186,10 @@ export const SEO_LANDING_PAGES: SeoLandingPage[] = [
             {
                 question: "Are petrol bikes in Madhesh still taxed by CC?",
                 answer: "Yes. Only EV categories switch to purchase price. Petrol two- and four-wheelers still use engine CC slabs.",
+            },
+            {
+                question: "Are Madhesh late fines officially verified?",
+                answer: "No. Only Bagmati penalties in this calculator follow current billing rules. Other provinces’ penalties are estimated.",
             },
         ],
     },

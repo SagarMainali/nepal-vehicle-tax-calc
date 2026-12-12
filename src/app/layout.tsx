@@ -23,19 +23,33 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: "Nepal Bluebook Renewal & Fine Calculator (FY 2083/84)",
+        default: "Nepal Bluebook Renewal & Vehicle Tax Calculator (FY 2083/84)",
         template: `%s | ${SITE_NAME}`,
     },
     description:
-        "Calculate Nepal provincial bluebook tax, late fines, renewal fees, and third-party insurance for FY 2083/84 — all 7 provinces, petrol and EV.",
+        "Calculate exact Nepal bluebook renewal costs, annual vehicle tax, late fines, and third-party insurance for bikes, cars, and EVs across all 7 provinces.",
+    keywords: [
+        "nepal bluebook calculator",
+        "bluebook renewal calculator nepal",
+        "vehicle tax calculator nepal",
+        "bluebook fine calculator nepal",
+        "bike tax nepal",
+        "ev vehicle tax nepal",
+    ],
     openGraph: {
-        title: "Nepal Bluebook Renewal & Fine Calculator (FY 2083/84)",
+        title: "Nepal Bluebook Renewal & Vehicle Tax Calculator (2083/84)",
         description:
-            "Instant NPR estimate for vehicle tax, grace-period fines, renewal, and insurance across Nepal’s provinces.",
-        url: "/",
+            "Calculate exact Nepal bluebook renewal costs, annual vehicle tax, late fines, and third-party insurance for bikes, cars, and EVs across all 7 provinces.",
+        url: SITE_URL,
         siteName: SITE_NAME,
         locale: "en_NP",
         type: "website",
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Nepal Bluebook Renewal & Vehicle Tax Calculator (2083/84)",
+        description:
+            "Calculate exact Nepal bluebook renewal costs, annual vehicle tax, late fines, and third-party insurance for bikes, cars, and EVs across all 7 provinces.",
     },
     alternates: {
         canonical: "/",

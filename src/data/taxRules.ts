@@ -41,6 +41,7 @@ export interface ProvinceConfig {
     };
     deadlineRule: DeadlineRule;
     fineRule: FineRuleType;
+    penaltyVerified: boolean; 
     evTaxedByPrice?: boolean; // True only for Madhesh FY 2083/84
     evRebatePercent?: number; // Lumbini gives 20% rebate on private EV tax
     amnestyNote?: string;     // Active FY 2083/84 fine waiver info
@@ -61,6 +62,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 300, car: 500 },
         deadlineRule: '90_DAYS_OR_ASHAR_END',
         fineRule: 'STANDARD_32',
+        penaltyVerified: true,
         slabs: {
             bike: [
                 { max: 125, tax: 3000 },
@@ -103,6 +105,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 200, car: 400 },
         deadlineRule: '90_DAYS_OR_ASHAR_END',
         fineRule: 'KOSHI_FLAT',
+        penaltyVerified: false,
         amnestyNote: 'Over 3 years overdue: fines older than 3 years waived if paid by Jestha end 2084.',
         slabs: {
             bike: [
@@ -146,6 +149,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 300, car: 400 },
         deadlineRule: '90_DAYS',
         fineRule: 'STANDARD_30',
+        penaltyVerified: false,
         evTaxedByPrice: true, // Input in NPR instead of Watts/kW
         slabs: {
             bike: [
@@ -185,6 +189,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 300, car: 500 },
         deadlineRule: '90_DAYS',
         fineRule: 'STEPPED_20',
+        penaltyVerified: false,
         amnestyNote: 'Fines on fiscal years prior to 2083/84 waived if paid by Baisakh end 2084.',
         slabs: {
             bike: [
@@ -229,6 +234,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 300, car: 400 },
         deadlineRule: '90_DAYS_OR_ASHAR_END',
         fineRule: 'LUMBINI_STEPPED',
+        penaltyVerified: false,
         evRebatePercent: 20, // Private EVs pay 80% of base tax
         amnestyNote: '50% waiver on late tax fines for payments made by Chaitra end 2083.',
         slabs: {
@@ -272,6 +278,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 200, car: 500 },
         deadlineRule: '90_DAYS_OR_ASHAR_END',
         fineRule: 'KARNALI_FLAT',
+        penaltyVerified: false,
         slabs: {
             bike: [
                 { max: 125, tax: 2700 },
@@ -315,6 +322,7 @@ export const PROVINCE_TAX_RULES: Record<ProvinceId, ProvinceConfig> = {
         renewalFee: { bike: 300, car: 500 },
         deadlineRule: 'CHAITRA_END_OR_ASHAR_END',
         fineRule: 'STANDARD_30',
+        penaltyVerified: false,
         amnestyNote: '5+ years unpaid: all tax and renewal fines waived when dues are paid.',
         slabs: {
             bike: [

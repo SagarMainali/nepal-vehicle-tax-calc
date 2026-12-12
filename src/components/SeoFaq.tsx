@@ -13,7 +13,7 @@ export function SeoFaq({ items }: { items: FaqItem[] }) {
         <Accordion multiple={false}>
             {items.map((item, index) => (
                 <AccordionItem key={item.question} value={`faq-${index}`}>
-                    <AccordionTrigger>{item.question}</AccordionTrigger>
+                    <AccordionTrigger className='cursor-pointer'>{item.question}</AccordionTrigger>
                     <AccordionContent>
                         <p>{item.answer}</p>
                     </AccordionContent>

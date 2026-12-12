@@ -2,7 +2,11 @@ import { cn } from "@/lib/utils";
 
 type AdSlotId = "top-banner" | "below-breakdown";
 
+const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
+
 export function AdSlot({ id }: { id: AdSlotId }) {
+    if (!ADS_ENABLED) return null;
+
     const isBanner = id === "top-banner";
 
     return (
