@@ -17,7 +17,7 @@ import {
     BS_MONTHS,
     BS_YEARS,
     CATEGORY_LABELS,
-    DEFAULT_EXPIRY_BS,
+    // DEFAULT_EXPIRY_BS,
     PROVINCE_ORDER,
     defaultEngineSpec,
     enginePills,
@@ -56,10 +56,10 @@ export interface BluebookCalculatorProps {
     defaultEngineSpec?: number;
 }
 
-function parseExpiry(bs: string) {
-    const [year, month, day] = bs.split("-");
-    return { year, month, day };
-}
+// function parseExpiry(bs: string) {
+//     const [year, month, day] = bs.split("-");
+//     return { year, month, day };
+// }
 
 export function BluebookCalculator({
     defaultProvince = "bagmati",
@@ -71,10 +71,15 @@ export function BluebookCalculator({
     const [engineSpec, setEngineSpec] = useState(
         defaultSpecProp ?? defaultEngineSpec(defaultProvince, defaultCategory)
     );
-    const initialExpiry = parseExpiry(DEFAULT_EXPIRY_BS);
-    const [year, setYear] = useState(initialExpiry.year);
-    const [month, setMonth] = useState(initialExpiry.month);
-    const [day, setDay] = useState(initialExpiry.day);
+    // const initialExpiry = parseExpiry(DEFAULT_EXPIRY_BS);
+    // const [year, setYear] = useState(initialExpiry.year);
+    // const [month, setMonth] = useState(initialExpiry.month);
+    // const [day, setDay] = useState(initialExpiry.day);
+
+    // no initial value
+    const [year, setYear] = useState('');
+    const [month, setMonth] = useState('');
+    const [day, setDay] = useState('');
     const [includeInsurance, setIncludeInsurance] = useState(true);
     const [isOldVehicle, setIsOldVehicle] = useState(false);
     const [paymentDateAd, setPaymentDateAd] = useState<Date | null>(null);
@@ -83,14 +88,14 @@ export function BluebookCalculator({
         setPaymentDateAd(new Date());
     }, []);
 
-    const expiryDateBs = `${year}-${month}-${day}`;
+    const expiryDateBs = (year && month && day) ? `${year}-${month}-${day}` : '';
     const priceMode = isEvPriceMode(province, category);
     const unit = specUnit(province, category);
     const pills = enginePills(province, category);
     const config = PROVINCE_TAX_RULES[province];
 
     const result: CalculationResult | { error: string } | null = useMemo(() => {
-        if (!paymentDateAd) return null;
+        if (!expiryDateBs || !paymentDateAd) return null;
         try {
             return calculateBluebookExpense({
                 province,
@@ -266,7 +271,7 @@ export function BluebookCalculator({
                     </div>
 
                     <div className="space-y-2">
-                        <Label>BS Expiry Date</Label>
+                        <Label>Expiry Date (BS)</Label>
                         <div className="grid grid-cols-3 gap-2">
                             <Select
                                 value={year}
@@ -279,7 +284,7 @@ export function BluebookCalculator({
                                 }))}
                             >
                                 <SelectTrigger className="h-11 w-full">
-                                    <SelectValue />
+                                    <SelectValue placeholder="Year" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {BS_YEARS.map((y) => (
@@ -300,7 +305,7 @@ export function BluebookCalculator({
                                 }))}
                             >
                                 <SelectTrigger className="h-11 w-full">
-                                    <SelectValue />
+                                    <SelectValue placeholder="Month" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {BS_MONTHS.map((m) => (
@@ -324,7 +329,7 @@ export function BluebookCalculator({
                                 }))}
                             >
                                 <SelectTrigger className="h-11 w-full">
-                                    <SelectValue />
+                                    <SelectValue placeholder="Day" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     {BS_DAYS.map((d) => (
@@ -364,8 +369,8 @@ export function BluebookCalculator({
 
             {result === null ? (
                 <Card>
-                    <CardContent className="text-sm text-muted-foreground">
-                        Calculating today’s dues…
+                    <CardContent className="text-sm text-blue-500">
+                        Please select 'Expiry Date'!
                     </CardContent>
                 </Card>
             ) : "error" in result ? (

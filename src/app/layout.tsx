@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     },
     description:
         "Calculate exact Nepal bluebook renewal costs, annual vehicle tax, late fines, and third-party insurance for bikes, cars, and EVs across all 7 provinces.",
+    manifest: '/site.webmanifest',
     keywords: [
         "nepal bluebook calculator",
         "bluebook renewal calculator nepal",
