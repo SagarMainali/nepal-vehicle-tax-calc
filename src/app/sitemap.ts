@@ -3,7 +3,7 @@ import { SEO_LANDING_PAGES } from "@/data/seoLandingPages";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const lastModified = "2026-12-02";
+    const lastModified = "2026-12-16";
 
     return [
         {
