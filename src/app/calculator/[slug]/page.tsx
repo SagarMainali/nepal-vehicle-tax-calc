@@ -10,7 +10,6 @@ import {
     SEO_LANDING_PAGES,
     SEO_PAGE_BY_SLUG,
 } from "@/data/seoLandingPages";
-import { SITE_URL } from "@/lib/site";
 
 type PageParams = { params: Promise<{ slug: string }> };
 
@@ -70,12 +69,7 @@ async function CalculatorLandingContent({ params }: PageParams) {
             </section>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        ...jsonLd,
-                        url: `${SITE_URL}/calculator/${page.slug}`,
-                    }),
-                }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
         </>
     );

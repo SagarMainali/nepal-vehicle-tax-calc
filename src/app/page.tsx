@@ -4,7 +4,7 @@ import { BluebookCalculator } from "@/components/BluebookCalculator";
 import { SeoFaq } from "@/components/SeoFaq";
 import { faqJsonLd } from "@/lib/faqJsonLd";
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site"
+import { SITE_URL, SITE_NAME } from "@/lib/site"
 
 const homeFaqs = [
     {
@@ -24,7 +24,7 @@ const homeFaqs = [
 export const metadata: Metadata = {
     title: "Nepal Bluebook Renewal & Vehicle Tax Calculator (FY 2083/84)",
     description:
-        "Free Nepal bluebook calculator for all 7 provinces. See tax, fines, renewal fee, insurance, and the fiscal-year grace period trap.",
+        "Calculate exact Nepal bluebook renewal costs, annual vehicle tax, late fines, and third-party insurance for bikes, cars, and EVs across all 7 provinces.",
     alternates: { canonical: "/" },
 };
 
@@ -41,7 +41,15 @@ const webAppJsonLd = {
         priceCurrency: "NPR",
     },
     description:
-        "Free Nepal bluebook renewal calculator for annual vehicle tax, late fines, and third-party insurance across all 7 provinces.",
+        "Calculate exact Nepal bluebook renewal costs, annual vehicle tax, late fines, and third-party insurance for bikes, cars, and EVs across all 7 provinces.",
+};
+
+const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: ["Nepal Bluebook Renewal Calculator", "Nepal Vehicle Tax Calculator"],
+    url: SITE_URL,
 };
 
 export default function Home() {
@@ -73,6 +81,10 @@ export default function Home() {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
             />
         </main>
     );
